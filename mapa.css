@@ -1,0 +1,47 @@
+#mapa {
+  position: relative;
+  z-index: 0; /* evita que el mapa tape la intro o el botón de WhatsApp */
+  width: 100%;
+  height: 420px;
+  margin: 16px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #dcecff;
+  box-shadow: 0 10px 30px rgba(0, 70, 180, 0.18);
+}
+
+/* Si el mapa no carga, queda solo la lista */
+#mapa.sin-mapa {
+  display: none;
+}
+
+#mapa .leaflet-tooltip.zona-nombre {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0647b8;
+  font: 700 12px/1.4 Poppins, sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 50, 130, 0.25);
+  cursor: pointer;
+}
+
+#mapa .leaflet-tooltip.zona-nombre::before {
+  display: none;
+}
+
+#mapa .leaflet-tooltip.zona-nombre.activa {
+  background: #c2255c;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  #mapa {
+    height: 400px;
+  }
+
+  #mapa .leaflet-tooltip.zona-nombre {
+    padding: 2px 7px;
+    font-size: 11px;
+  }
+}

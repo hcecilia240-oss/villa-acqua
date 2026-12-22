@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VillaAcqua: bidones y dispensers de agua</title>
+<meta name="description" content="Bidones a domicilio y dispensers de red para tu casa o empresa. Armá tu pedido y envialo por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a56e0">
+<meta property="og:title" content="VillaAcqua: que nunca te falte agua">
+<meta property="og:description" content="Bidones a domicilio y dispensers de red para tu casa o empresa.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- DIBUJOS DEL DISPENSER (se usan más abajo) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-agua"><stop offset="0" stop-color="#0b63c9"/><stop offset=".35" stop-color="#58b6f2"/><stop offset=".7" stop-color="#2f93e2"/><stop offset="1" stop-color="#0a55b5"/></linearGradient>
+    <linearGradient id="g-plastico"><stop offset="0" stop-color="#7fbdf0"/><stop offset=".3" stop-color="#e3f3ff"/><stop offset=".7" stop-color="#c4e2fb"/><stop offset="1" stop-color="#6fb0e8"/></linearGradient>
+    <linearGradient id="g-cuerpo"><stop offset="0" stop-color="#cfd8e3"/><stop offset=".14" stop-color="#fff"/><stop offset=".8" stop-color="#f8fafc"/><stop offset="1" stop-color="#b9c5d3"/></linearGradient>
+    <linearGradient id="g-hueco" x2="0" y2="1"><stop offset="0" stop-color="#a9b6c6"/><stop offset=".3" stop-color="#dbe3ec"/><stop offset="1" stop-color="#eef2f7"/></linearGradient>
+    <clipPath id="c-bidon"><path d="M34 4h52q14 0 14 14v66q0 20-20 30-7 4-7 12v12H47v-12q0-8-7-12-20-10-20-30V18Q20 4 34 4z"/></clipPath>
+  </defs>
+
+  <symbol id="d-bidon" viewBox="0 0 120 330">
+    <g clip-path="url(#c-bidon)">
+      <path d="M20 4h80v134H20z" fill="url(#g-plastico)"/>
+      <g class="agua">
+        <path d="M20 4h80v134H20z" fill="url(#g-agua)" opacity=".88"/>
+        <path class="olita" d="M-20 6q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0v6H-20z" fill="#9ad6fa"/>
+      </g>
+      <g class="burbujas" fill="#fff"><circle cx="52" cy="112" r="3"/><circle cx="62" cy="118" r="4"/><circle cx="69" cy="108" r="2.5"/></g>
+      <g fill="none" stroke-width="2.5"><path d="M20 30q40 8 80 0M20 53q40 8 80 0M20 76q40 8 80 0" stroke="#0a4fa8" opacity=".4"/><path d="M20 33q40 8 80 0M20 56q40 8 80 0M20 79q40 8 80 0" stroke="#fff" opacity=".65"/></g>
+      <path d="M31 14q-3 34 0 74" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+      <path d="M90 16v66" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+    </g>
+    <path d="M34 4h52q14 0 14 14v66q0 20-20 30-7 4-7 12v12H47v-12q0-8-7-12-20-10-20-30V18Q20 4 34 4z" fill="none" stroke="#3b8fd9" stroke-width="1.5"/>
+  </symbol>
+
+  <symbol id="d-frente" viewBox="0 0 120 330">
+    <image href="logo.png" x="37" y="146" width="46" height="34" style="mix-blend-mode:multiply"/>
+    <rect x="21" y="186" width="78" height="80" rx="9" fill="url(#g-hueco)" stroke="#b3bfcd"/>
+    <path d="M25 258h70l3 8q0 4-4 4H26q-4 0-4-4z" fill="#f7f9fb" stroke="#aab7c6"/>
+    <path d="M33 262h54M35 266h50" stroke="#8796a8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M36 198h16v10q0 4-4 5v5h-8v-5q-4-1-4-5z" fill="#fff" stroke="#a5b2c1"/><rect x="34" y="191" width="20" height="9" rx="3" fill="#dc2f45"/>
+    <path d="M68 198h16v10q0 4-4 5v5h-8v-5q-4-1-4-5z" fill="#fff" stroke="#a5b2c1"/><rect x="66" y="191" width="20" height="9" rx="3" fill="#0a56e0"/>
+  </symbol>
+
+  <symbol id="d-base" viewBox="0 0 120 330">
+    <ellipse cx="60" cy="323" rx="55" ry="6" fill="#041d4d" opacity=".25"/>
+    <path d="M18 318h14v6H18zM88 318h14v6H88z" fill="#4a5a70"/>
+    <rect x="42" y="130" width="36" height="10" rx="4" fill="#d5dee8" stroke="#aebccb"/>
+    <rect x="8" y="136" width="104" height="184" rx="12" fill="url(#g-cuerpo)" stroke="#b9c5d3"/>
+    <path d="M9 282h102" stroke="#c3ceda" stroke-width="1.5"/>
+    <use href="#d-frente"/>
+  </symbol>
+
+  <symbol id="d-red" viewBox="0 0 120 330">
+    <ellipse cx="60" cy="323" rx="55" ry="6" fill="#041d4d" opacity=".25"/>
+    <path d="M18 318h14v6H18zM88 318h14v6H88z" fill="#4a5a70"/>
+    <rect x="8" y="30" width="104" height="290" rx="12" fill="url(#g-cuerpo)" stroke="#b9c5d3"/>
+    <path d="M9 190h102" stroke="#c3ceda" stroke-width="1.5"/>
+    <use href="#d-frente" y="-98" width="120" height="330"/>
+  </symbol>
+</svg>
+
+<!-- INTRO -->
+<div id="intro">
+  <video muted autoplay playsinline preload="auto" src="intro1.mp4"></video>
+  <button type="button" id="saltar">Entrar</button>
+</div>
+
+<!-- MENÚ -->
+<header class="menu">
+  <a href="#inicio"><img src="logo.png" alt="VillaAcqua"></a>
+  <nav aria-label="Principal">
+    <a href="#pedido">Bidones</a>
+    <a href="#red">RED</a>
+    <a href="#zonas">Zonas</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section id="inicio" class="inicio">
+  <div class="inicio-texto">
+    <h1>Que nunca te falte agua</h1>
+    <p>Hace más de 7 años que VillaAcqua acompaña a familias y empresas. Vos disfrutá, de tu agua nos ocupamos nosotros.</p>
+    <div class="botones">
+      <a class="btn" href="#pedido">Pedir bidones</a>
+      <a class="btn claro" href="#red">Quiero VillaAcqua RED</a>
+    </div>
+    <button type="button" id="repetir" class="enlace" hidden>Repetir mi último pedido</button>
+  </div>
+  <div class="inicio-foto">
+    <div class="hero">
+      <video id="video-vaso" muted playsinline preload="auto" poster="vaso.jpg" src="intro.mp4" aria-label="Vaso llenándose de agua"></video>
+      <svg class="hero-ola" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60q200-60 400 0t400 0 400 0 400 0v60H0z" fill="#0a56e0"/>
+        <path d="M0 48q200-60 400 0t400 0 400 0 400 0" fill="none" stroke="#ff5c98" stroke-width="8"/>
+      </svg>
+    </div>
+    <div class="disp">
+      <svg class="dispenser" viewBox="0 0 120 330" aria-hidden="true">
+        <use href="#d-base"/>
+        <use href="#d-bidon"/>
+        <path class="chorro caliente" d="M44 218v40"/>
+        <path class="chorro fria" d="M76 218v40"/>
+        <g class="vaso">
+          <path class="vaso-agua" d="M68.5 236h15l-1.5 22h-12z" fill="#55b4f0"/>
+          <path d="M67 232h18l-2 27H69z" fill="#ffffff66" stroke="#7f9bb8" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <div class="cuerpo"><button type="button" aria-label="Servir agua caliente"></button><button type="button" aria-label="Servir agua fría"></button></div>
+      <a id="aviso" href="#pedido">Pedí tu recarga</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO: se muestra sola en diciembre de 2026 -->
+<section id="promo" class="promo" hidden>
+  <h2>Durante diciembre, VillaAcqua tiene un regalo para vos</h2>
+  <div class="dos">
+    <div><h3>Si todavía no sos cliente</h3><p>Contratá alguno de los servicios en diciembre y tenés el primer mes sin cargo.</p></div>
+    <div><h3>Si ya sos cliente</h3><p>Recomendá VillaAcqua y obtené un beneficio en tu próximo servicio.</p></div>
+  </div>
+  <a id="wa-promo" class="btn blanco" href="https://wa.me/5491132145336" target="_blank" rel="noopener">Quiero la promo</a>
+</section>
+
+<!-- COMPARADOR -->
+<section id="servicios">
+  <h2>¿Cuál va mejor con vos?</h2>
+  <div class="dos">
+    <article class="caja servicio">
+      <svg class="dispenser dibujo" viewBox="0 0 120 330" aria-hidden="true"><use href="#d-base"/><use href="#d-bidon"/></svg>
+      <div>
+        <h3>Dispenser con bidón</h3>
+        <ul class="tilde"><li>Agua fría y caliente</li><li>Lo ponés donde lo necesites</li><li>Pedís las recargas por WhatsApp</li></ul>
+        <a class="btn" href="#pedido">Pedir bidones</a>
+      </div>
+    </article>
+    <article class="caja servicio">
+      <svg class="dispenser dibujo" viewBox="0 0 120 330" aria-hidden="true"><use href="#d-red"/></svg>
+      <div>
+        <h3>VillaAcqua RED</h3>
+        <ul class="tilde"><li>Agua fría y caliente</li><li>Conectado a la red de agua</li><li>Sin bidones ni recargas</li></ul>
+        <a class="btn" href="#red">Conocer RED</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido">
+  <h2>Armá tu pedido</h2>
+  <div class="dos">
+    <div>
+      <h3>1. Elegí los productos</h3>
+      <div id="lista"></div>
+    </div>
+    <div class="caja">
+      <h3>¿No sabés cuántos bidones?</h3>
+      <div class="chips">
+        <button type="button" class="chip modo on" data-d="7">Casa</button>
+        <button type="button" class="chip modo" data-d="5">Empresa</button>
+      </div>
+      <div id="lp"><label for="p">Cantidad de personas</label><input id="p" class="campo" type="number" inputmode="numeric" min="1" max="999" value="3"></div>
+      <p id="res" aria-live="polite"></p>
+      <button type="button" id="usar" class="btn" hidden>Usar esta cantidad</button>
+    </div>
+  </div>
+
+  <h3 id="zonas">2. Elegí tu localidad</h3>
+  <p>Tocala en el mapa o buscala en la lista.</p>
+  <div id="mapa" role="region" aria-label="Mapa de zonas de reparto"></div>
+  <label for="zona">Localidad</label>
+  <select id="zona"><option value="">Elegí tu localidad</option></select>
+  <p id="dias" aria-live="polite"></p>
+
+  <h3>3. Completá tus datos</h3>
+  <div class="dos">
+    <div><label for="nom">Nombre</label><input id="nom" class="campo" autocomplete="name"></div>
+    <div><label for="dir">Dirección</label><input id="dir" class="campo" autocomplete="street-address"></div>
+  </div>
+  <label class="check"><input id="envases" type="checkbox"> Tengo envases vacíos para devolver</label>
+  <p id="error" role="alert"></p>
+</section>
+
+<!-- VILLAACQUA RED -->
+<section id="red" class="red">
+  <h2>VillaAcqua RED: agua purificada sin bidones</h2>
+  <p>El dispenser se conecta directo a la red de agua de tu casa o tu trabajo.</p>
+  <div class="tres">
+    <div><h3>Filtra</h3><p>Reduce cloro, sedimentos e impurezas.</p></div>
+    <div><h3>Se instala fácil</h3><p>Lo hacen técnicos especializados.</p></div>
+    <div><h3>Tiene soporte</h3><p>Mantenimiento para que siga como el primer día.</p></div>
+  </div>
+  <h3>¿Dónde lo querés instalar?</h3>
+  <div class="chips" id="lugares">
+    <button type="button" class="chip on">Casa</button>
+    <button type="button" class="chip">Oficina</button>
+    <button type="button" class="chip">Consultorio</button>
+    <button type="button" class="chip">Empresa</button>
+  </div>
+  <a id="wa-red" class="btn blanco" href="https://wa.me/5491132145336" target="_blank" rel="noopener">Consultar la instalación</a>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <details class="caja"><summary>¿Qué diferencia hay entre bidón y RED?</summary>Con bidón pedís recargas cuando las necesitás. RED se conecta a la red de agua y no lleva recargas.</details>
+  <details class="caja"><summary>¿Sirven para una oficina?</summary>Sí, los dos dispensers sirven para casas, oficinas, consultorios y empresas.</details>
+  <details class="caja"><summary>¿Dan agua fría y caliente?</summary>Sí, los dos.</details>
+  <details class="caja"><summary>¿Cuánto cuesta la instalación de RED?</summary>Consultalo por WhatsApp contando dónde lo querés instalar.</details>
+</section>
+
+</main>
+
+<!-- PIE -->
+<footer class="pie">
+  <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 62C240 4 480 4 720 54s480 58 720 8v58H0z" fill="#06307f"/>
+    <path d="M0 50C240-8 480-8 720 42s480 58 720 8" fill="none" stroke="#ff5c98" stroke-width="7"/>
+  </svg>
+  <div class="pie-fondo">
+    <div class="pie-columnas">
+      <div class="pie-marca">
+        <img src="logo.png" alt="VillaAcqua">
+        <p>Vos disfrutá, de tu agua nos ocupamos nosotros.</p>
+      </div>
+      <div>
+        <h3>WhatsApp</h3>
+        <a class="pie-tel" href="https://wa.me/5491164437613" target="_blank" rel="noopener"><span>Bidones</span>11 6443-7613</a>
+        <a class="pie-tel" href="https://wa.me/5491132145336" target="_blank" rel="noopener"><span>VillaAcqua RED</span>11 3214-5336</a>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <a href="mailto:villaacqua@outlook.com">villaacqua@outlook.com</a>
+        <a href="https://www.instagram.com/villaacquaok/" target="_blank" rel="noopener">Instagram: @villaacquaok</a>
+      </div>
+      <nav aria-label="Pie de página">
+        <h3>La página</h3>
+        <a href="#pedido">Pedir bidones</a>
+        <a href="#red">VillaAcqua RED</a>
+        <a href="#zonas">Zonas de reparto</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+</footer>
+
+<!-- BARRA FIJA -->
+<div class="barra">
+  <div class="mini" aria-hidden="true"><div class="nivel"></div></div>
+  <p id="resumen" aria-live="polite">Tu pedido está vacío</p>
+  <a id="wa" href="https://wa.me/5491164437613" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+</div>
+
+<script src="script.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>

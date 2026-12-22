@@ -1,0 +1,458 @@
+:root {
+  --azul: #0a56e0;
+  --azul-oscuro: #06307f;
+  --celeste: #dcebff;
+  --rosa: #d81f68;
+  --tinta: #0b2450;
+  --blanco: #fff;
+  --nivel: 96%; /* lo cambia script.js al bajar por la página */
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  margin: 0;
+  background: #f5f9ff;
+  color: var(--tinta);
+  font: 400 17px/1.55 Poppins, system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#f5f9ffd9, #f5f9fff2), url(fondo.jpg) center / cover;
+}
+
+main { max-width: 1000px; margin: auto; padding: 0 20px; }
+section { margin: 72px 0; }
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); font-weight: 800; color: var(--azul); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; color: var(--azul); }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 16px; }
+small { font-size: .82em; }
+button, select, input { font: inherit; color: inherit; }
+a { color: var(--azul); }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+.dos, .tres { display: grid; gap: 20px; }
+.caja {
+  padding: 20px;
+  border: 1px solid #cfe0fa;
+  border-radius: 20px;
+  background: var(--blanco);
+}
+
+/* ---------- Botones ---------- */
+.botones, .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--azul);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--azul-oscuro); }
+.btn.claro { background: var(--celeste); color: var(--azul-oscuro); }
+.btn.blanco { background: #fff; color: var(--azul-oscuro); }
+.btn.claro:hover, .btn.blanco:hover { background: #bcd7ff; }
+.enlace {
+  margin-top: 16px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--rosa);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--celeste);
+  color: var(--azul-oscuro);
+  font-weight: 500;
+  cursor: pointer;
+}
+.chip.on { background: var(--azul); color: #fff; }
+
+/* ---------- Intro ---------- */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #cfeaf2;
+  transition: opacity .7s;
+  animation: salir .5s 9s forwards; /* por si falla el script */
+}
+#intro video { width: 100%; height: 100%; object-fit: cover; }
+#intro button {
+  position: absolute;
+  left: 50%;
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 13px 34px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--azul-oscuro);
+  font-weight: 700;
+  cursor: pointer;
+}
+@keyframes salir { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Menú ---------- */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 20px;
+  background: #fff;
+  border-bottom: 1px solid #cfe0fa;
+}
+.menu img { display: block; height: 52px; }
+.menu nav { display: flex; gap: 4px; }
+.menu nav a {
+  padding: 10px;
+  color: var(--azul-oscuro);
+  font-size: .95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.menu nav a:hover { color: var(--rosa); }
+
+/* ---------- Inicio ---------- */
+.inicio { display: grid; gap: 32px; margin-top: 40px; }
+.inicio-foto { position: relative; }
+.hero {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 110px 28px 28px 28px;
+  background: #b9dff0;
+}
+.hero video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 89%; /* encuadra el vaso entero */
+  transition: opacity .5s;
+}
+.hero-ola {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 200%;
+  height: 56px;
+  animation: hero-ola 9s linear infinite;
+}
+@keyframes hero-ola { to { transform: translateX(-50%); } }
+
+/* ---------- Dispenser ---------- */
+.disp { position: absolute; right: -8px; bottom: -18px; z-index: 3; width: 112px; }
+.dispenser { display: block; width: 100%; height: auto; overflow: visible; }
+.dibujo { --nivel: 88%; flex: none; width: 104px; }
+
+/* Agua del bidón */
+.agua {
+  transform-box: fill-box;
+  transform: translateY(calc(100% - var(--nivel)));
+  transition: transform .15s;
+}
+.olita { animation: olita 2.4s linear infinite; }
+@keyframes olita { to { transform: translateX(40px); } }
+.burbujas { opacity: var(--sirviendo, 0); animation: burbujas .8s ease-out infinite; }
+@keyframes burbujas { to { transform: translateY(-60px); } }
+
+/* Canillas: botones invisibles sobre el dibujo */
+.cuerpo { position: absolute; left: 0; top: 0; width: 112px; height: 308px; pointer-events: none; }
+.cuerpo button {
+  position: absolute;
+  left: 23px;
+  top: 170px;
+  width: 33px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.cuerpo button + button { left: 56px; }
+
+/* Al servir: sale el chorro y se llena el vaso */
+.chorro { fill: none; stroke: #55b4f0; stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity .2s; }
+.vaso { transition: transform .15s; }
+.vaso-agua {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 1.4s ease-in-out;
+}
+.disp:has(.gota) { --sirviendo: .8; }
+.disp:has(.gota) .vaso-agua { transform: scaleY(1); }
+.disp:has(.gota:not(.vapor)) .chorro.fria,
+.disp:has(.vapor) .chorro.caliente { opacity: 1; }
+.disp:has(.vapor) .vaso { transform: translateX(-32px); }
+
+/* script.js agrega las "gotas"; las del agua caliente se ven como vapor */
+.gota { display: none; }
+.gota.vapor {
+  display: block;
+  position: absolute;
+  left: 35px !important;
+  top: 212px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #8f9db3;
+  filter: blur(2px);
+  animation: sube 1s ease-out forwards;
+}
+@keyframes sube { to { transform: translateY(-55px) scale(2); opacity: 0; } }
+
+#aviso {
+  display: none;
+  margin-top: 10px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: var(--rosa);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ---------- Promo ---------- */
+.promo {
+  padding: 32px 24px;
+  border-radius: 28px;
+  background: #a80f1c;
+  color: #fff;
+}
+.promo h2 { color: #fff; }
+
+/* ---------- Comparador ---------- */
+.servicio { display: flex; align-items: center; gap: 22px; }
+.tilde { margin: 0 0 18px; padding: 0; list-style: none; }
+.tilde li { position: relative; margin-bottom: 6px; padding-left: 26px; }
+.tilde li::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: .35em;
+  width: 7px;
+  height: 12px;
+  transform: rotate(45deg);
+  border: solid var(--rosa);
+  border-width: 0 3px 3px 0;
+}
+
+/* ---------- Pedido ---------- */
+#pedido h3#zonas, #pedido h3#zonas ~ h3 { margin-top: 40px; }
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 16px 18px;
+  border: 1px solid #cfe0fa;
+  border-radius: 20px;
+  background: #fff;
+}
+.item > div:last-child { flex: none; }
+.item button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--celeste);
+  color: var(--azul-oscuro);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+output { display: inline-block; width: 34px; text-align: center; font-weight: 700; }
+#lp { margin-top: 16px; }
+#res { margin-top: 14px; }
+label { font-weight: 500; }
+select, .campo {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 2px solid #b7d0f5;
+  border-radius: 14px;
+  background: #fff;
+}
+.campo.falta, select.falta { border-color: var(--rosa); }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; }
+.check input { width: 22px; height: 22px; accent-color: var(--azul); }
+#dias { margin-top: 10px; }
+#error { color: var(--rosa); font-weight: 700; }
+
+/* ---------- Mapa ---------- */
+#mapa {
+  position: relative;
+  z-index: 0; /* evita que tape el menú o la barra */
+  height: 420px;
+  margin: 16px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--celeste);
+}
+#mapa .leaflet-tooltip.zona-nombre {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--azul-oscuro);
+  font: 700 11px/1.5 Poppins, sans-serif;
+  box-shadow: 0 2px 8px #06307f40;
+  cursor: pointer;
+}
+#mapa .leaflet-tooltip.zona-nombre::before { display: none; }
+#mapa .leaflet-tooltip.zona-nombre.activa { background: var(--rosa); color: #fff; }
+
+/* ---------- RED ---------- */
+.red {
+  padding: 36px 24px;
+  border-radius: 28px 110px 28px 28px;
+  background: var(--azul);
+  color: #fff;
+}
+.red h2 { max-width: 16em; padding-right: 30px; color: #fff; }
+.red .tres { margin: 28px 0; }
+.red .tres > div { padding-top: 14px; border-top: 3px solid #ff8fb8; }
+.red .chips { margin-bottom: 24px; }
+.red .chip { background: #0845b5; color: #fff; }
+.red .chip.on { background: #fff; color: var(--azul-oscuro); }
+
+/* ---------- Preguntas ---------- */
+details.caja { margin-bottom: 10px; }
+summary { font-weight: 700; cursor: pointer; }
+details[open] summary { margin-bottom: 8px; }
+
+/* ---------- Pie ---------- */
+.pie { margin-top: 90px; color: #fff; }
+.ola { display: block; width: 100%; height: 80px; margin-bottom: -1px; }
+.pie-fondo {
+  padding: 28px 20px calc(110px + env(safe-area-inset-bottom, 0px)); /* deja lugar a la barra fija */
+  background: var(--azul-oscuro);
+}
+.pie-columnas { display: grid; gap: 32px; max-width: 960px; margin: auto; }
+.pie h3 { margin-bottom: 8px; color: #a9ccff; font-size: 1rem; }
+.pie a { display: block; width: fit-content; padding: 8px 0; color: #fff; text-decoration: none; }
+.pie a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pie-marca img { display: block; width: 130px; margin-bottom: 14px; padding: 8px; border-radius: 18px; background: #fff; }
+.pie-marca p { max-width: 17em; margin: 0; }
+.pie .pie-tel { font-size: 1.3rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.pie-tel span { display: block; font-size: .9rem; font-weight: 400; }
+.pie-nota {
+  max-width: 960px;
+  margin: 32px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff40;
+  color: #d3e4ff;
+  font-size: .85rem;
+}
+
+/* ---------- Barra fija ---------- */
+.barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px max(16px, calc(50% - 480px)) calc(10px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-top: 1px solid #cfe0fa;
+}
+.barra p { flex: 1; margin: 0; font-size: .95rem; font-weight: 500; line-height: 1.3; }
+.mini {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 42px;
+  border: 2px solid var(--azul);
+  border-radius: 7px 7px 10px 10px;
+  overflow: hidden;
+}
+.nivel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--nivel);
+  background: linear-gradient(90deg, #0b63c9, #58b6f2 40%, #0a55b5);
+  transition: height .15s;
+}
+#wa {
+  flex: none;
+  max-width: 56%;
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: #0b7a43;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+#wa:hover { background: #075a30; }
+
+/* ---------- Pantallas ---------- */
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .menu { padding: 6px 12px; }
+  .menu img { height: 42px; }
+  .menu nav { gap: 0; }
+  .menu nav a { padding: 10px 6px; font-size: .84rem; }
+  .servicio { gap: 16px; padding: 18px 14px; }
+}
+@media (min-width: 760px) {
+  .dos { grid-template-columns: 1fr 1fr; }
+  .tres { grid-template-columns: repeat(3, 1fr); }
+  .pie-columnas { grid-template-columns: 1fr 1fr; }
+  .inicio { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .hero { height: 540px; }
+  .promo, .red { padding: 44px; }
+}
+@media (min-width: 1000px) {
+  .pie-columnas { grid-template-columns: 1.2fr 1fr 1.4fr 1.1fr; }
+}
+/* En pantallas anchas el dispenser acompaña al bajar */
+@media (min-width: 1280px) {
+  .disp { position: fixed; right: calc(50% - 628px); top: 24%; bottom: auto; }
+  .disp.vacio #aviso { display: block; }
+  .mini { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+  #intro { display: none; }
+}
